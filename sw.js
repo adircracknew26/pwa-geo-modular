@@ -3,7 +3,7 @@
 // Restricción técnica: 100% Promesas nativas (.then, .catch, .finally)
 // ============================================================================
 
-const CACHE_NAME = 'pwa-geo-modular-v1';
+const CACHE_NAME = 'pwa-geo-modular-v2';
 const APP_SHELL = [
   './',
   './index.html',

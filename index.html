@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+Si, si el profe no dio eso, no pongas eso. deja te paso el notion para ver <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -18,8 +18,8 @@
     <div class="brand">
       <img src="./icons/icon-192.png" alt="Icono GeoPWA" class="brand-icon">
       <div>
-        <h1>Geolocalización Consciente PWA</h1>
-        <p class="subtitle">Tema 6.3 · Módulo Reutilizable <code>geo-helper.js</code></p>
+        <h1>Geolocalización Consciente</h1>
+        <p class="subtitle">Reportes técnicos y sucursales cercanas</p>
       </div>
     </div>
     <div class="header-actions">
@@ -42,7 +42,7 @@
     <!-- Panel Principal: Control de Ubicación y Estado del Permiso -->
     <section class="card geo-status-card">
       <div class="card-header-row">
-        <h2>1. Control de Ubicación Consciente</h2>
+        <h2>Tu ubicación</h2>
         <span id="badge-estado-permiso" class="perm-badge perm-prompt">Permiso: prompt</span>
       </div>
 
@@ -79,7 +79,7 @@
             <strong id="valor-longitud" class="coord-value">--</strong>
           </div>
           <div class="coord-item">
-            <span class="coord-label">Margen de error (accuracy)</span>
+            <span class="coord-label">Margen de error</span>
             <strong id="valor-precision" class="coord-value">-- m</strong>
           </div>
           <div class="coord-item">
@@ -94,13 +94,13 @@
 
     <!-- Paso 1 UX Ética: Tarjeta de Pre-Permiso (Se muestra cuando estado === 'prompt') -->
     <section id="tarjeta-prepermiso" class="card ethical-card" hidden>
-      <div class="ethical-badge">Consentimiento Consciente (Pre-Permiso)</div>
+      <div class="ethical-badge">Permiso de ubicación</div>
       <h2>¿Por qué solicitamos tu ubicación?</h2>
       <p>
         Necesitamos tu ubicación aproximada para <strong>adjuntar las coordenadas al reporte técnico</strong> y <strong>calcular la sucursal de soporte más cercana</strong>.
       </p>
       <ul class="ethical-details">
-        <li><strong>Lectura única bajo demanda:</strong> Usamos <code>getCurrentPosition()</code> solo cuando lo autorizas; no rastreamos tu movimiento en segundo plano.</li>
+        <li><strong>Lectura única bajo demanda:</strong> Solo consultamos tu ubicación cuando lo autorizas; no rastreamos tu movimiento en segundo plano.</li>
         <li><strong>Compatibilidad iOS y Android:</strong> Tu navegador mostrará el diálogo oficial del sistema al pulsar el botón de confirmación.</li>
         <li><strong>Plan B siempre disponible:</strong> Si prefieres no compartir GPS, puedes elegir tu zona manualmente sin bloquear la aplicación.</li>
       </ul>
@@ -116,7 +116,7 @@
 
     <!-- Paso 3 UX Ética: Plan B Obligatorio (Selector Manual de Zona / Degradación Elegante) -->
     <section id="panel-plan-b" class="card fallback-card" hidden>
-      <div class="fallback-badge">Plan B · Degradación Elegante Activa</div>
+      <div class="fallback-badge">Modo manual</div>
       <h2>Selección Manual de Zona o Ciudad</h2>
       <p id="mensaje-motivo-fallback" class="fallback-desc">
         Si el permiso fue denegado, tu equipo no cuenta con chip GPS o se agotó el tiempo de espera, selecciona tu zona manualmente para continuar sin bloqueos:
@@ -163,11 +163,11 @@
     <!-- Fragmento C - Caso de Uso 1: Envío de Reporte Técnico con Ubicación -->
     <section class="card">
       <div class="card-header-row">
-        <h2>2. Caso de Uso A: Reporte Técnico con Coordenadas</h2>
-        <span class="chip">Alta Precisión (enableHighAccuracy: true)</span>
+        <h2>Reporte técnico</h2>
+        <span class="chip">Alta precisión</span>
       </div>
       <p class="section-desc">
-        Reutiliza <code>obtenerUbicacionActual({ enableHighAccuracy: true, timeout: 7000 })</code> al enviar la incidencia, o adjunta la zona manual del Plan B si no hay GPS.
+        Adjunta tu ubicación exacta al enviar la incidencia, o usa tu zona manual si el GPS no está disponible.
       </p>
 
       <form id="form-reporte" class="report-form">
@@ -206,11 +206,11 @@
     <!-- Fragmento C - Caso de Uso 2: Buscador de Sucursales Cercanas -->
     <section class="card">
       <div class="card-header-row">
-        <h2>3. Caso de Uso B: Sucursales Cercanas</h2>
-        <span class="chip chip-fast">Lectura Rápida (enableHighAccuracy: false)</span>
+        <h2>Sucursales cercanas</h2>
+        <span class="chip chip-fast">Lectura rápida</span>
       </div>
       <p class="section-desc">
-        Reutiliza <code>obtenerUbicacionActual({ enableHighAccuracy: false, maximumAge: 60000 })</code> para filtrar centros de atención cercanos sin drenar la batería.
+        Encuentra los centros de atención más cercanos con una lectura rápida que ahorra batería.
       </p>
 
       <button id="btn-buscar-sucursales" type="button" class="btn btn-secondary btn-full">
